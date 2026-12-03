@@ -243,6 +243,10 @@ export class CID<Data = unknown, Format extends number = number, Alg extends num
           throw new Error(
             `Version 0 CID must use dag-pb (code: ${DAG_PB_CODE}) block encoding`
           )
+        } else if (digest.code !== SHA_256_CODE || digest.size !== SHA_256_SIZE) {
+          throw new Error(
+            `Version 0 CID must use a sha2-256 multihash with a ${SHA_256_SIZE} byte digest`
+          )
         } else {
           return new CID(version, code, digest, digest.bytes)
         }
@@ -447,6 +451,7 @@ function toStringV1 <Prefix extends string> (bytes: Uint8Array, cache: Map<strin
   }
 }
 
+const SHA_256_SIZE = 32
 const DAG_PB_CODE = 0x70
 const SHA_256_CODE = 0x12
 
