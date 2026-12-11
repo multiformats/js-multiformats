@@ -7,6 +7,7 @@ import { base36 } from '../src/bases/base36.ts'
 import { base58btc } from '../src/bases/base58.ts'
 import { base64 } from '../src/bases/base64.ts'
 import { fromHex, toHex, equals } from '../src/bytes.ts'
+import * as Digest from '../src/hashes/digest.ts'
 import { sha256, sha512 } from '../src/hashes/sha2.ts'
 import { varint, CID } from '../src/index.ts'
 import invalidMultihash from './fixtures/invalid-multihash.ts'
@@ -75,6 +76,22 @@ describe('CID', () => {
       const hash = await sha256.digest(textEncoder.encode('abc'))
       const msg = 'Version 0 CID must use dag-pb (code: 112) block encoding'
       assert.throws(() => CID.create(0, 113, hash), msg)
+    })
+
+    it('throws on trying to create a CIDv0 with a non sha2-256 multihash', async () => {
+      const hash = await sha256.digest(textEncoder.encode('abc'))
+      const other = Digest.create(0x13, hash.digest)
+      assert.throws(() => CID.create(0, 112, other), /sha2-256/)
+    })
+
+    it('throws on trying to create a CIDv0 with a sha2-256 digest that is not 32 bytes', async () => {
+      const short = Digest.create(0x12, new Uint8Array(31))
+      assert.throws(() => CID.create(0, 112, short), /sha2-256/)
+    })
+
+    it('throws on decoding a CIDv0 whose multihash is not a 32 byte sha2-256', async () => {
+      assert.throws(() => CID.decode(Uint8Array.from([0x12, 4, 1, 2, 3, 4])), /sha2-256/)
+      assert.throws(() => CID.decode(Uint8Array.from([0x12, 0])), /sha2-256/)
     })
 
     it('throws on trying to base encode CIDv0 in other base than base58btc', async () => {
