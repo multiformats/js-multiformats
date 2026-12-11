@@ -1,3 +1,9 @@
+## [14.0.9](https://github.com/multiformats/js-multiformats/compare/v14.0.8...v14.0.9) (2026-12-11)
+
+### Bug Fixes
+
+* reject CIDv0 with non sha2-256 or non 32 byte multihash ([#350](https://github.com/multiformats/js-multiformats/issues/350)) ([28269dc](https://github.com/multiformats/js-multiformats/commit/28269dcf487aa62f1f26219887695d9e516cd796))
+
 ## [14.0.8](https://github.com/multiformats/js-multiformats/compare/v14.0.7...v14.0.8) (2026-11-25)
 
 ### Bug Fixes
