@@ -267,6 +267,12 @@ describe('CID', () => {
     const h2 = 'QmdfTbBqBPQ7VNxZEYEj14VmRuZBkqFbiwReogJgS1zR1o'
     const h3 = 'zdj7Wd8AMwqnhJGQCbFxBVodGSBG84TM7Hs1rcJuQMwTyfEDS'
 
+    it('.equals returns false when other has null or missing multihash', () => {
+      const cid1 = CID.parse(h1)
+      assert.deepStrictEqual(cid1.equals({ code: cid1.code, version: cid1.version, multihash: null }), false)
+      assert.deepStrictEqual(cid1.equals({ code: cid1.code, version: cid1.version }), false)
+    })
+
     it('.equals v0 to v0', () => {
       const cid1 = CID.parse(h1)
       assert.deepStrictEqual(cid1.equals(CID.parse(h1)), true)

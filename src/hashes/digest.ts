@@ -37,6 +37,8 @@ export function decode (multihash: Uint8Array): MultihashDigest {
 export function equals (a: MultihashDigest, b: unknown): b is MultihashDigest {
   if (a === b) {
     return true
+  } else if (b == null || typeof b !== 'object') {
+    return false
   } else {
     const data = b as { code?: unknown, size?: unknown, bytes?: unknown }
 
