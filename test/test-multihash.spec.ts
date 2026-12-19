@@ -5,6 +5,7 @@ import { hash as slSha512 } from '@stablelib/sha512'
 import { assert } from 'aegir/chai'
 import { sha1 as chSha1 } from 'crypto-hash'
 import { fromHex, fromString } from '../src/bytes.ts'
+import * as Digest from '../src/hashes/digest.ts'
 import { decode as decodeDigest, create as createDigest, hasCode as digestHasCode } from '../src/hashes/digest.ts'
 import { identity } from '../src/hashes/identity.ts'
 import { sha1 } from '../src/hashes/sha1.ts'
@@ -249,6 +250,17 @@ describe('multihash', () => {
     } catch (error) {
       assert.match(String(error), /Unknown type, must be binary type/)
     }
+  })
+
+  describe('equals', () => {
+    it('returns false for null, undefined, and non-object values', async () => {
+      const hash = await sha256.digest(fromString('test'))
+
+      assert.isFalse(Digest.equals(hash, null))
+      assert.isFalse(Digest.equals(hash, undefined))
+      assert.isFalse(Digest.equals(hash, 123))
+      assert.isFalse(Digest.equals(hash, 'not-a-digest'))
+    })
   })
 
   describe('hasCode', () => {
